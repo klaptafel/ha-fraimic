@@ -7,14 +7,18 @@
 # version bump by hand to manifest.json -- that's the file that actually
 # matters. This file should always mirror manifest.json's requirements.
 #
-# EXCEPTION: Pillow and numpy. Home Assistant core bundles its own
-# exact-pinned versions of both (see homeassistant/package_constraints.txt)
-# and refuses to install a different one for a custom integration --
-# requiring a floor above whatever HA currently pins makes setup fail
-# outright with "Requirements for fraimic not found". Keep these floors
-# low (only bump one if you've actually verified the new minimum against
-# a real HA install, not just against this file's own CI, which has no
-# such pin to conflict with in the first place).
-Pillow>=9.1.0
+# EXCEPTION 1: Pillow isn't listed here at all anymore. hassfest now
+# rejects it outright ("is a dependency of Home Assistant itself and must
+# not be listed in the manifest of a custom integration"), not just the
+# version-conflict risk the old comment here used to warn about.
+#
+# EXCEPTION 2: numpy. Home Assistant core bundles its own exact-pinned
+# version (see homeassistant/package_constraints.txt) and refuses to
+# install a different one for a custom integration -- requiring a floor
+# above whatever HA currently pins makes setup fail outright with
+# "Requirements for fraimic not found". Keep this floor low (only bump it
+# if you've actually verified the new minimum against a real HA install,
+# not just against this file's own CI, which has no such pin to conflict
+# with in the first place).
 epaper-dithering>=7.0.1,<8
 numpy>=1.24.0

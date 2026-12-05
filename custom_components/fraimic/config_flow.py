@@ -1,4 +1,9 @@
-"""Config flow for Fraimic E-Ink Canvas."""
+"""Config flow for Fraimic E-Ink Canvas.
+
+Every `data_schema=` below is a plain voluptuous schema, but HA's own type
+hint for it now requires probatio instead; still works at runtime, both
+libraries are still installed, hence the type: ignore on each one.
+"""
 from __future__ import annotations
 
 import logging
@@ -109,7 +114,9 @@ class FraimicConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     title = f"Fraimic ({_display_host(host)})"
                     return self.async_create_entry(title=title, data={CONF_HOST: host})
 
-        return self.async_show_form(step_id="user", data_schema=STEP_USER_SCHEMA, errors=errors)
+        return self.async_show_form(
+            step_id="user", data_schema=STEP_USER_SCHEMA, errors=errors  # type: ignore[arg-type]
+        )
 
     async def async_step_pick_device(
         self, user_input: dict[str, Any] | None = None
@@ -138,7 +145,9 @@ class FraimicConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 )
             }
         )
-        return self.async_show_form(step_id="pick_device", data_schema=schema)
+        return self.async_show_form(
+            step_id="pick_device", data_schema=schema  # type: ignore[arg-type]
+        )
 
     async def async_step_dhcp(self, discovery_info: DhcpServiceInfo) -> ConfigFlowResult:
         """Handle a Fraimic frame observed via DHCP.
@@ -198,7 +207,7 @@ class FraimicConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="reconfigure",
-            data_schema=vol.Schema(
+            data_schema=vol.Schema(  # type: ignore[arg-type]
                 {vol.Required(CONF_HOST, default=reconfigure_entry.data[CONF_HOST]): str}
             ),
             errors=errors,
@@ -252,4 +261,6 @@ class FraimicOptionsFlow(config_entries.OptionsFlow):
                 ): BooleanSelector(),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(
+            step_id="init", data_schema=schema  # type: ignore[arg-type]
+        )

@@ -155,8 +155,13 @@ async def async_setup_entry(
         async def _async_handle_update_album(call: ServiceCall) -> None:
             await _async_update_album(hass, call)
 
+        # HA's own schema type hint now requires probatio, not voluptuous;
+        # this still works at runtime, both libraries are still installed.
         hass.services.async_register(
-            DOMAIN, SERVICE_UPDATE_ALBUM, _async_handle_update_album, schema=UPDATE_ALBUM_SCHEMA
+            DOMAIN,
+            SERVICE_UPDATE_ALBUM,
+            _async_handle_update_album,
+            schema=UPDATE_ALBUM_SCHEMA,  # type: ignore[arg-type]
         )
 
 

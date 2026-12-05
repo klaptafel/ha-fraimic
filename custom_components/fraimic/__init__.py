@@ -109,6 +109,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: FraimicConfigEntry) -> b
     # once per config entry (e.g. a second frame added later) and
     # hass.services.async_register would otherwise just re-register the
     # same service redundantly each time.
+    # HA's own schema type hints now require probatio, not voluptuous, on
+    # both calls below; this still works at runtime, both libraries are
+    # still installed.
     if not hass.services.has_service(DOMAIN, SERVICE_SEND_IMAGE):
         service_helper.async_register_platform_entity_service(
             hass,
@@ -116,7 +119,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: FraimicConfigEntry) -> b
             SERVICE_SEND_IMAGE,
             entity_domain=Platform.MEDIA_PLAYER,
             func="async_send_local_file",
-            schema=SEND_IMAGE_SCHEMA,
+            schema=SEND_IMAGE_SCHEMA,  # type: ignore[arg-type]
         )
     if not hass.services.has_service(DOMAIN, SERVICE_SEND_BIN):
         service_helper.async_register_platform_entity_service(
@@ -125,7 +128,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: FraimicConfigEntry) -> b
             SERVICE_SEND_BIN,
             entity_domain=Platform.MEDIA_PLAYER,
             func="async_send_local_bin",
-            schema=SEND_BIN_SCHEMA,
+            schema=SEND_BIN_SCHEMA,  # type: ignore[arg-type]
         )
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
