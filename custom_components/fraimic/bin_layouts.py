@@ -39,7 +39,6 @@ import numpy as np
 
 SPLIT_HALF = "split_half"
 BLOCKS_315 = "blocks_315"
-BYTE_LAYOUTS = (SPLIT_HALF, BLOCKS_315)
 
 # Palette index (see image_converter._PALETTE_RGB order) -> device nibble.
 _CODE_FOR_INDEX = np.array([0x0, 0x1, 0x2, 0x3, 0x5, 0x6], dtype=np.uint8)

@@ -83,8 +83,8 @@ SEND_IMAGE_SCHEMA: dict[str | vol.Marker, Any] = {
     vol.Optional(ATTR_DRY_RUN, default=DEFAULT_DRY_RUN): cv.boolean,
 }
 
-# Service for sending an already-converted raw frame buffer (`.bin`) -- e.g.
-# one produced by an external, calibrated converter -- straight to the
+# Service for sending an already-converted raw frame buffer (`.bin`), e.g.
+# one produced by an external, calibrated converter, straight to the
 # frame, with no conversion in between. Validated against the detected
 # panel's exact buffer size.
 SERVICE_SEND_BIN = "send_bin"

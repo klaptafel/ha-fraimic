@@ -22,7 +22,7 @@ class FrameType:
 
     @property
     def bin_size(self) -> int:
-        """Exact size in bytes of this panel's frame buffer -- anything
+        """Exact size in bytes of this panel's frame buffer; anything
         else is rejected by the frame with 400 invalid_image_size."""
         return bin_size(self.byte_layout, self.width, self.height)
 
@@ -30,7 +30,7 @@ class FrameType:
 # Native buffer dimensions: 13.3" against Fraimic's own reference converter
 # (EL133UF1, portrait 1200x1600); 31.5" is portrait-native 1440x2560, with
 # a byte layout confirmed on a real frame (see bin_layouts.py). The panel
-# size itself comes from the frame's own /info admin page -- see
+# size itself comes from the frame's own /info admin page; see
 # api.get_info_page.
 FRAME_TYPES: dict[str, FrameType] = {
     "13.3": FrameType(id="13.3", width=1200, height=1600, byte_layout=SPLIT_HALF),

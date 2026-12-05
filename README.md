@@ -92,8 +92,8 @@ automation:
 
 ### Sending a pre-converted `.bin`
 
-`fraimic.send_bin` uploads a raw frame buffer (`.bin`) exactly as it is -- no conversion, fit or
-dithering -- for when you produce the image yourself (for example with a converter calibrated to
+`fraimic.send_bin` uploads a raw frame buffer (`.bin`) exactly as it is, with no conversion, fit
+or dithering, for when you produce the image yourself (for example with a converter calibrated to
 your panel's real ink colors). The file must be exactly the size of your panel's frame buffer
 (960,000 bytes for the 13.3", 2,304,000 bytes for the 31.5"), and live in a directory Home
 Assistant is allowed to read (`allowlist_external_dirs` or `/config/www`).

@@ -314,9 +314,9 @@ class FraimicMediaPlayer(FraimicEntity, MediaPlayerEntity):
 
     async def async_send_local_bin(self, path: str) -> None:
         """Entity service: push an already-converted raw frame buffer
-        (`.bin`) from disk to the frame, as-is -- no conversion, fit or
-        dithering. The file must be exactly the size of this panel's frame
-        buffer (see frame_types.FrameType.bin_size)."""
+        (`.bin`) from disk to the frame, as-is, with no conversion, fit
+        or dithering. The file must be exactly the size of this panel's
+        frame buffer (see frame_types.FrameType.bin_size)."""
         if not self.hass.config.is_allowed_path(path):
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
@@ -358,7 +358,7 @@ class FraimicMediaPlayer(FraimicEntity, MediaPlayerEntity):
         )
 
     async def _send_bin(self, bin_data: bytes, frame_type: FrameType, source: str = "") -> None:
-        """Runs as a background task -- _busy_lock is already held by the
+        """Runs as a background task; _busy_lock is already held by the
         caller and released by _run_tracked_send."""
 
         async def _do_send_bin() -> None:

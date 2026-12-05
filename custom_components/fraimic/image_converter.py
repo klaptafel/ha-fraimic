@@ -5,7 +5,7 @@ from https://github.com/Fraimic/fraimic_bin_converter, so it can run
 in-process (via hass.async_add_executor_job) instead of shelling out to a
 separate Python script.
 
-Output format (Spectra 6, one byte layout per panel family -- see
+Output format (Spectra 6, one byte layout per panel family; see
 bin_layouts.py for the exact layouts and frame_types.py for which panel
 uses which):
 - 1200 x 1600 pixels portrait (13.3", EL133UF1, "split_half" layout) or
@@ -112,7 +112,6 @@ def _build_channel_code_luts() -> tuple[np.ndarray[Any, np.dtype[np.uint8]], np.
 
 
 _INDEX_FOR_CHANNEL_CODE, _VALID_CHANNEL_CODE = _build_channel_code_luts()
-_CODE_LUT = np.array(_CODE_FOR_PALETTE_INDEX, dtype=np.uint8)
 
 _BRIGHTNESS = 1.1
 _CONTRAST = 1.2
@@ -341,11 +340,11 @@ def convert_image(
 
 def bin_to_preview_png(bin_data: bytes, *, width: int, height: int, byte_layout: str) -> bytes:
     """Decode a raw frame buffer back into a preview PNG at the panel's
-    native dimensions -- the same picture convert_image's preview shows,
+    native dimensions, the same picture convert_image's preview shows,
     for a `.bin` that was produced elsewhere. Raises ValueError if
     `bin_data` is not exactly the size `byte_layout` needs.
 
-    Runs synchronously/CPU-bound -- call via hass.async_add_executor_job.
+    Runs synchronously/CPU-bound; call via hass.async_add_executor_job.
     """
     indices = _unpack_layout(bin_data, byte_layout, width, height)
     return _indices_to_preview_png(indices.tobytes(), width, height)
