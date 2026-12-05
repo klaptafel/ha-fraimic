@@ -1,6 +1,7 @@
 {
   "domain": "fraimic",
   "name": "Fraimic",
+  "categories": ["media_entertainment"],
   "codeowners": ["@klaptafel"],
   "config_flow": true,
   "dependencies": ["network"],
