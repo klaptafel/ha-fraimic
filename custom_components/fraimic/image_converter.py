@@ -29,12 +29,14 @@ Assistant actually runs on (x86_64, aarch64/armv7l, and musllinux for
 HA OS's Alpine-based containers), so there's nothing realistic to
 degrade gracefully into.
 
-Always uses epaper_dithering's *theoretical* ColorScheme.BWGBRY palette
-(pure RGB primaries), not its "measured" SPECTRA_7_3_6COLOR* palettes --
-those are calibrated for the 7.3" Spectra panel, not the 13.3"/31.5" one
-this device uses. An earlier A/B test comparing them concluded
-floyd_steinberg + BWGBRY looked best, so this no longer exposes a palette
-choice.
+Builds its own epaper_dithering Palette from the 6 pure RGB primaries
+below (see _EPAPER_PALETTE), not epaper_dithering's "measured"
+SPECTRA_7_3_6COLOR* palettes -- those are calibrated for the 7.3" Spectra
+panel, not the 13.3"/31.5" one this device uses, and (since 7.0) not even
+shipped by the library itself anymore. An earlier A/B test comparing the
+pure primaries against the measured palettes concluded
+floyd_steinberg + pure primaries looked best, so this still doesn't
+expose a palette choice.
 """
 from __future__ import annotations
 
@@ -58,6 +60,18 @@ _PALETTE_RGB = [
     (0, 255, 0),      # 0x6 green
 ]
 _CODE_FOR_PALETTE_INDEX = [0x0, 0x1, 0x2, 0x3, 0x5, 0x6]
+
+# epaper_dithering 7.0 removed ColorScheme (and every built-in palette)
+# entirely -- a real Palette, built once here from these same 6 primaries
+# (same order, same values) via Palette.from_srgb, takes its place. Pure
+# synthetic RGB, not a measured panel ink, so from_srgb (not
+# from_absolute_lab/from_relative_lab, both for real measurements) is the
+# right builder; verified end-to-end against the real 7.x package that
+# this produces the exact same 6 colors as the old ColorScheme.BWGBRY.
+_PALETTE_NAMES = ["black", "white", "yellow", "red", "blue", "green"]
+_EPAPER_PALETTE = _epaper_dithering.Palette.from_srgb(
+    [(rgb, name, f"#{rgb[0]:02x}{rgb[1]:02x}{rgb[2]:02x}") for rgb, name in zip(_PALETTE_RGB, _PALETTE_NAMES)]
+)
 
 # Every _PALETTE_RGB entry has each of its R/G/B channels at exactly 0 or
 # 255, so it can be identified by a 3-bit "which channels are lit" code
@@ -188,7 +202,7 @@ def _library_dither_indices(img: Image.Image, dither: str) -> bytearray:
     """Preferred path: the epaper_dithering Rust extension."""
     lib_mode = getattr(_epaper_dithering.DitherMode, dither.upper())
     result = _epaper_dithering.dither_image(
-        img, _epaper_dithering.ColorScheme.BWGBRY, mode=lib_mode, serpentine=True
+        img, _EPAPER_PALETTE, _epaper_dithering.DitherOptions(mode=lib_mode, serpentine=True)
     )
     result = result.convert("RGB")
 
