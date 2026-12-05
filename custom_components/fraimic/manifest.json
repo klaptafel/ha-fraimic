@@ -1,6 +1,7 @@
 {
   "domain": "fraimic",
   "name": "Fraimic",
+  "categories": ["media_entertainment"],
   "codeowners": ["@klaptafel"],
   "config_flow": true,
   "dependencies": ["network"],
@@ -8,7 +9,7 @@
   "documentation": "https://github.com/klaptafel/ha-fraimic",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/klaptafel/ha-fraimic/issues",
-  "requirements": ["Pillow>=9.1.0", "epaper-dithering>=6.0.0,<7", "numpy>=1.24.0"],
+  "requirements": ["Pillow>=9.1.0", "epaper-dithering>=7.0.1,<8", "numpy>=1.24.0"],
   "version": "1.2.1"
 }
 

@@ -158,7 +158,7 @@ def test_library_dither_snaps_unexpected_colors_via_nearest_palette(monkeypatch)
     """epaper_dithering should only ever emit palette-exact colors, but the
     safety net (_nearest_palette_index) must not crash if it doesn't."""
 
-    def fake_dither_image(img, scheme, mode, serpentine):
+    def fake_dither_image(img, palette, options):
         return Image.new("RGB", img.size, (128, 128, 128))
 
     monkeypatch.setattr(image_converter._epaper_dithering, "dither_image", fake_dither_image)

@@ -1,0 +1,34 @@
+name: Release
+
+# hacs.json has zip_release: true / filename: "fraimic.zip". HACS downloads
+# that exact asset from each release instead of cloning the repo, so one
+# has to exist on every release or the download 404s. Same pattern as
+# ha-update-manager's own release.yml.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  attach-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Build fraimic.zip
+        run: |
+          cd custom_components/fraimic
+          zip -r fraimic.zip . -x '.DS_Store'
+
+      - name: Attach it to the release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            custom_components/fraimic/fraimic.zip \
+            --repo "${{ github.repository }}" \
+            --clobber
