@@ -151,6 +151,7 @@ class FraimicAlbumsCoordinator(FraimicBaseCoordinator):
     ) -> None:
         super().__init__(hass, host, f"{DOMAIN}_albums", DEFAULT_ALBUMS_SCAN_INTERVAL)
         self._main_coordinator = main_coordinator
+        self._entry_id = entry_id
         self._issue_id = f"albums_sync_failing_{entry_id}"
 
     async def _fetch(self, session: ClientSession) -> dict[str, Any]:
@@ -179,6 +180,7 @@ class FraimicAlbumsCoordinator(FraimicBaseCoordinator):
                 severity=ir.IssueSeverity.WARNING,
                 translation_key="albums_sync_failing",
                 translation_placeholders={"host": self.base_url},
+                config_entry_id=self._entry_id,
             )
         else:
             ir.async_delete_issue(self.hass, DOMAIN, self._issue_id)

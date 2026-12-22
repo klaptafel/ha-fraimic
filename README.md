@@ -16,10 +16,16 @@
 
 ## Installation
 
+<!-- ha-marketplace:exclude-start -->
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=klaptafel&repository=ha-fraimic&category=integration)
 
-Add the integration and Home Assistant will find your frame on the network by itself. You can also
-type in its address yourself if you prefer.
+1. Go to **Marketplace** → three-dot menu → **Custom repositories**.
+2. Enter `https://github.com/klaptafel/ha-fraimic`, category **Integration**, click **Add**.
+3. Find **Fraimic** and click **Download**.
+<!-- ha-marketplace:exclude-end -->
+
+Restart Home Assistant, then add the integration: it'll find your frame on the network by itself.
+You can also type in its address yourself if you prefer.
 
 ### Supported devices
 
